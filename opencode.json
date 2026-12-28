@@ -1,0 +1,116 @@
+{
+  "model": "magpie/macmini-us/claude/claude-opus-5-6",
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": ["~/.config/opencode/instruction.md"],
+  "plugins": [{ "package": "~/Sync/MageiaWork/Tools/opencode_session_sync" }],
+  "permissions": [
+    {
+      "action": "read",
+      "resource": "~/.config/opencode/secrets/*",
+      "effect": "ask"
+    },
+    {
+      "action": "edit",
+      "resource": "~/.config/opencode/secrets/*",
+      "effect": "ask"
+    }
+  ],
+  "mcp": { "servers": {} },
+  "providers": {
+    "magpie": {
+      "compatibility": {
+        "supportsPromptCacheKey": true
+      },
+      "name": "magpie",
+      "package": "aisdk:@ai-sdk/anthropic",
+      "settings": {
+        "apiKey": "magpie",
+        "baseURL": "http://127.0.0.1:3425/v1"
+      }
+    },
+
+    "waninter": {
+      "package": "aisdk:@ai-sdk/openai",
+      "settings": {
+        "baseURL": "https://api.waninter.ai/v1",
+        "apiKey": "{file:~/.config/opencode/secrets/w-waninter-ai-key}",
+        "timeout": 600000,
+        "headerTimeout": 60000,
+        "chunkTimeout": 300000
+      },
+      "models": {
+        "gpt-6.2-astra": {
+          "limit": { "context": 1050000, "input": 922000, "output": 128000 }
+        },
+
+        "gpt-6.3-astra": {
+          "limit": { "context": 1050000, "input": 922000, "output": 128000 }
+        },
+
+        "kimi-k3.1-pro": {
+          "limit": { "context": 1048576, "output": 1048576 },
+          "variants": [
+            { "id": "high", "settings": { "reasoningEffort": "high" } },
+            { "id": "max", "settings": { "reasoningEffort": "max" } }
+          ]
+        },
+
+        "glm-5.3-flashx": {
+          "limit": { "context": 1000000, "output": 131072 },
+          "capabilities": { "reasoning": { "supported": true } },
+          "compatibility": { "maxTokensField": "max_tokens" }
+        },
+
+        "deepseek-v4.1-flash-1214": {
+          "limit": { "context": 1000000, "output": 384000 },
+          "variants": [
+            { "id": "high", "settings": { "reasoningEffort": "high" } },
+            { "id": "max", "settings": { "reasoningEffort": "max" } }
+          ]
+        }
+      }
+    },
+
+    "w-sub5": {
+      "package": "aisdk:@ai-sdk/openai",
+      "settings": {
+        "baseURL": "https://sub5.relay.waninter.com/v1",
+        "apiKey": "{file:~/.config/opencode/secrets/w-sub5-api-key}",
+        "timeout": 600000,
+        "headerTimeout": 60000,
+        "chunkTimeout": 300000
+      },
+      "models": {
+        "gpt-6.2-astra": {
+          "limit": { "context": 1050000, "input": 922000, "output": 128000 }
+        },
+        "gpt-6.3-astra": {
+          "limit": { "context": 1050000, "input": 922000, "output": 128000 }
+        }
+      }
+    },
+
+    "w-anthropic": {
+      "package": "aisdk:@ai-sdk/anthropic",
+      "settings": {
+        "baseURL": "https://cc-sg.waninter.com/v1",
+        "apiKey": "{file:~/.config/opencode/secrets/w-anthropic-api-key}",
+        "timeout": 600000,
+        "headerTimeout": 60000,
+        "chunkTimeout": 600000
+      },
+      "models": {
+        "claude-opus-5-5": { "limit": { "context": 1000000, "output": 128000 } }
+      }
+    },
+
+    "w-gemini": {
+      "name": "Waninter Gemini",
+      "package": "aisdk:@ai-sdk/openai-compatible",
+      "settings": { "baseURL": "https://api-cn.waninter.com/v1" },
+      "models": {
+        "gemini-3.8-flash": { "limit": { "context": 1048576, "output": 65536 } }
+      }
+    }
+  }
+}

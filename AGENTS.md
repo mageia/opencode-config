@@ -1,0 +1,1 @@
+/Users/mageia/.agents/AGENTS.md
