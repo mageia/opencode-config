@@ -1,7 +1,7 @@
 ---
 description: "DevOps 执行子代理：代码提交（commit/push/PR）、镜像与 CI 构建（触发 + 监控）、版本发布（版本号变更、tag、release、CHANGELOG）、依赖更新、部署执行。当任务涉及提交代码、发版、升版本、打 tag、发 release、构建镜像、更新依赖或部署到指定环境时使用。架构设计、复杂调试、代码审查请改用其他代理。"
 mode: subagent
-model: waninter/gpt-6.2-astra
+model: magpie/macmini-us/codex/gpt-6.2-astra
 permissions:
   - action: subagent
     resource: "*"

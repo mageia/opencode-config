@@ -1,7 +1,7 @@
 ---
 description: 对抗性代码审查子代理（GPT-6.2-Astra ）：对指定代码变更做只读、缺陷优先的审查，输出按严重程度分级且附文件/行号与证据的发现。当主 agent 需要独立审查 diff、提交或 PR、排查潜在 bug、回归或安全风险时使用；可自行取证或使用主 agent 提供的 diff。与 reviewer-claude、reviewer-k3 并列用于交叉复核。
 mode: subagent
-model: waninter/gpt-6.2-astra
+model: magpie/macmini-us/codex/gpt-6.2-astra
 permissions:
   - action: subagent
     resource: "*"

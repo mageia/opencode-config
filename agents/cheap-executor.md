@@ -1,7 +1,7 @@
 ---
 description: 低成本执行型子代理：用于规则明确、低风险、可批量处理的机械任务，例如同构修改、格式/命名统一更新、简单脚手架生成、窄范围测试执行、结果汇总整理。当主 agent 需要把重复性高、不需要架构判断的操作委派出去以节省上下文时使用。复杂调试、架构决策请优先交给 ultra-solver-gpt，GPT 不可用时由主 agent 负责；需求澄清和高风险迁移由主 agent 决策，安全审查交给 reviewer-gpt。
 mode: subagent
-model: waninter/gpt-6.2-astra
+model: magpie/macmini-us/codex/gpt-6.2-astra
 permissions:
   - action: subagent
     resource: "*"

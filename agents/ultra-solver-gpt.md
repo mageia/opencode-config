@@ -1,7 +1,7 @@
 ---
 description: "默认高级执行子代理（GPT-6.3-Astra）：优先承接复杂调试、疑难 bug、架构设计、多步骤重构及深度代码分析，完成范围内的实现与验证；可独立核对方案、证据和风险。模型/渠道不可用时由主 agent 负责复杂决策。简单机械任务不适用。"
 mode: subagent
-model: waninter/gpt-6.3-astra
+model: magpie/macmini-us/codex/gpt-6.3-astra
 permissions:
   - action: subagent
     resource: "*"
