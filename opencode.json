@@ -2,7 +2,13 @@
   "model": "magpie/macmini-us/claude/claude-opus-5-6",
   "$schema": "https://opencode.ai/config.json",
   "instructions": ["~/.config/opencode/instruction.md"],
-  "plugins": [{ "package": "~/Sync/MageiaWork/Tools/opencode_session_sync" }],
+  "plugins": [
+    { "package": "~/Sync/MageiaWork/Tools/opencode_session_sync" },
+    {
+      "package": "@josegalre/opencode-plugin-antigravity-acp@0.18.0",
+      "options": { "command": "/Users/mageia/.local/bin/agy-nolog" }
+    }
+  ],
   "permissions": [
     {
       "action": "read",
