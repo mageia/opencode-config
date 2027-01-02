@@ -1,5 +1,5 @@
 ---
-description: 使用 GPT-6.3-Astra 优先承接主 agent 拆分出的相对独立编码开发任务，完成实现并运行针对性验证，由主 agent 负责最终验收。模型/渠道不可用且允许回退时，主 agent 改派 coder-kimi。
+description: 使用 GPT-6.3-Astra 优先承接主 agent 拆分出的相对独立编码开发任务，完成实现并运行针对性验证，由主 agent 负责最终验收。模型或渠道不可用且允许回退时，主 agent 按全局第 9.1 节的优先级改派。
 mode: subagent
 model: magpie/macmini-us/codex/gpt-6.3-astra
 permissions:

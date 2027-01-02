@@ -1,5 +1,5 @@
 ---
-description: 使用 Kimi-K3.1-Pro 承接主 agent 拆分出的相对独立编码开发任务；在 coder-gpt 不可用且允许回退时使用，完成实现并运行针对性验证，由主 agent 负责最终验收。
+description: 使用 Kimi-K3.1-Pro 作为备用编码子代理，按全局第 9.1 节承接主 agent 拆分出的相对独立编码开发任务，完成实现并运行针对性验证，由主 agent 负责最终验收。
 mode: subagent
 model: waninter/kimi-k3.1-pro
 permissions:
